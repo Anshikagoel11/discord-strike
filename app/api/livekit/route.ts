@@ -18,13 +18,12 @@ export async function GET(req: NextRequest) {
 
     const apiKey = process.env.LIVEKIT_API_KEY;
     const apiSecret = process.env.LIVEKIT_API_SECRET;
-    const wsUrl = process.env.NEXT_PUBLIC_LIVEKIT_URL;
 
-    if (!apiKey || !apiSecret || !wsUrl) {
+    // `NEXT_PUBLIC_LIVEKIT_URL` is a client-side config; token generation only needs server credentials.
+    if (!apiKey || !apiSecret) {
         console.error("Missing LiveKit environment variables:", {
             apiKey: !!apiKey,
             apiSecret: !!apiSecret,
-            wsUrl: !!wsUrl,
         });
         return NextResponse.json(
             { error: "Server misconfigured" },
