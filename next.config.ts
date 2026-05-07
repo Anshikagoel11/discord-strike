@@ -6,7 +6,8 @@ const nextConfig: NextConfig = {
     images: {
         remotePatterns: [
             { hostname: "uploadthing.com" },
-            { hostname: "z4hrk2n1pd.ufs.sh" },
+            // UploadThing files are served from per-app subdomains like `xxxxxx.ufs.sh`
+            { hostname: "**.ufs.sh" },
         ],
     },
 };
